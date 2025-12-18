@@ -1,0 +1,129 @@
+<div class="auth-page">
+  <div class="container">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2>Create Account</h2>
+          <p>Join ShivaExport and start your export journey</p>
+        </div>
+
+        <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="auth-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input 
+                type="text" 
+                id="firstName" 
+                formControlName="firstName" 
+                placeholder="First name"
+                [class.error]="signupForm.get('firstName')?.invalid && signupForm.get('firstName')?.touched">
+              <div class="error-message" *ngIf="signupForm.get('firstName')?.invalid && signupForm.get('firstName')?.touched">
+                <span *ngIf="signupForm.get('firstName')?.errors?.['required']">First name is required</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input 
+                type="text" 
+                id="lastName" 
+                formControlName="lastName" 
+                placeholder="Last name"
+                [class.error]="signupForm.get('lastName')?.invalid && signupForm.get('lastName')?.touched">
+              <div class="error-message" *ngIf="signupForm.get('lastName')?.invalid && signupForm.get('lastName')?.touched">
+                <span *ngIf="signupForm.get('lastName')?.errors?.['required']">Last name is required</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input 
+              type="email" 
+              id="email" 
+              formControlName="email" 
+              placeholder="Enter your email"
+              [class.error]="signupForm.get('email')?.invalid && signupForm.get('email')?.touched">
+            <div class="error-message" *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched">
+              <span *ngIf="signupForm.get('email')?.errors?.['required']">Email is required</span>
+              <span *ngIf="signupForm.get('email')?.errors?.['email']">Please enter a valid email</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input 
+              type="tel" 
+              id="phone" 
+              formControlName="phone" 
+              placeholder="Enter your phone number"
+              [class.error]="signupForm.get('phone')?.invalid && signupForm.get('phone')?.touched">
+            <div class="error-message" *ngIf="signupForm.get('phone')?.invalid && signupForm.get('phone')?.touched">
+              <span *ngIf="signupForm.get('phone')?.errors?.['required']">Phone is required</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input 
+              type="password" 
+              id="password" 
+              formControlName="password" 
+              placeholder="Create a password"
+              [class.error]="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">
+            <div class="error-message" *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched">
+              <span *ngIf="signupForm.get('password')?.errors?.['required']">Password is required</span>
+              <span *ngIf="signupForm.get('password')?.errors?.['minlength']">Password must be at least 8 characters</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input 
+              type="password" 
+              id="confirmPassword" 
+              formControlName="confirmPassword" 
+              placeholder="Confirm your password"
+              [class.error]="signupForm.get('confirmPassword')?.invalid && signupForm.get('confirmPassword')?.touched">
+            <div class="error-message" *ngIf="signupForm.get('confirmPassword')?.invalid && signupForm.get('confirmPassword')?.touched">
+              <span *ngIf="signupForm.get('confirmPassword')?.errors?.['required']">Please confirm your password</span>
+            </div>
+            <div class="error-message" *ngIf="signupForm.errors?.['passwordMismatch'] && signupForm.get('confirmPassword')?.touched">
+              Passwords do not match
+            </div>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="agreeTerms">
+              <span>I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a></span>
+            </label>
+            <div class="error-message" *ngIf="signupForm.get('agreeTerms')?.invalid && signupForm.get('agreeTerms')?.touched">
+              You must agree to the terms and conditions
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" [disabled]="signupForm.invalid">
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Already have an account? <a routerLink="/login">Login here</a></p>
+        </div>
+      </div>
+
+      <div class="auth-info">
+        <h3>Start Exporting Today</h3>
+        <p>Join thousands of satisfied clients who trust ShivaExport for their international trade needs.</p>
+        <ul>
+          <li>✓ Access to global markets</li>
+          <li>✓ Premium product catalog</li>
+          <li>✓ Expert support team</li>
+          <li>✓ Secure and reliable service</li>
+          <li>✓ Competitive pricing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

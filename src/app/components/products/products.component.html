@@ -1,0 +1,62 @@
+<div class="products">
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Our Products</h1>
+      <p>Discover our range of quality export products</p>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products-section">
+    <div class="container">
+      <div class="filter-section">
+        <h3>Filter by Category</h3>
+        <div class="category-filters">
+          <button 
+            class="filter-btn" 
+            [class.active]="selectedCategory === 'all'"
+            (click)="filterProducts('all')">
+            All Products
+          </button>
+          <button 
+            class="filter-btn" 
+            [class.active]="selectedCategory === 'category1'"
+            (click)="filterProducts('category1')">
+            Category 1
+          </button>
+          <button 
+            class="filter-btn" 
+            [class.active]="selectedCategory === 'category2'"
+            (click)="filterProducts('category2')">
+            Category 2
+          </button>
+        </div>
+      </div>
+
+      <div class="products-grid">
+        <div class="product-card" *ngFor="let product of filteredProducts">
+          <div class="product-image">
+            <div class="placeholder-image">{{product.name}}</div>
+            <div class="product-badge">{{product.category}}</div>
+          </div>
+          <div class="product-details">
+            <h3>{{product.name}}</h3>
+            <p class="product-description">{{product.description}}</p>
+            <ul class="product-features">
+              <li *ngFor="let feature of product.features">{{feature}}</li>
+            </ul>
+            <div class="product-actions">
+              <button class="btn btn-primary" (click)="requestQuote(product.name)">Request Quote</button>
+              <button class="btn btn-secondary">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="no-products" *ngIf="filteredProducts.length === 0">
+        <p>No products found in this category.</p>
+      </div>
+    </div>
+  </section>
+</div>

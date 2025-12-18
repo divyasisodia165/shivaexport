@@ -1,0 +1,72 @@
+<div class="services">
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Our Services</h1>
+      <p>Comprehensive export solutions tailored to your needs</p>
+    </div>
+  </section>
+
+  <!-- Services Overview -->
+  <section class="services-overview">
+    <div class="container">
+      <h2 class="section-title">What We Offer</h2>
+      <p class="section-subtitle">End-to-end export services designed to make international trade simple and efficient</p>
+      
+      <div class="services-grid">
+        <div class="service-card" *ngFor="let service of services">
+          <div class="service-icon">{{service.icon}}</div>
+          <h3>{{service.title}}</h3>
+          <p>{{service.description}}</p>
+          <ul class="service-features">
+            <li *ngFor="let feature of service.features">{{feature}}</li>
+          </ul>
+          <button class="btn btn-primary" (click)="learnMore(service.title)">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="process-section">
+    <div class="container">
+      <h2 class="section-title">Our Process</h2>
+      <p class="section-subtitle">Simple steps to get your products exported worldwide</p>
+      
+      <div class="process-timeline">
+        <div class="process-step" *ngFor="let step of processSteps; let i = index">
+          <div class="step-number">{{i + 1}}</div>
+          <div class="step-content">
+            <h4>{{step.title}}</h4>
+            <p>{{step.description}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="benefits-section">
+    <div class="container">
+      <h2 class="section-title">Why Our Services Stand Out</h2>
+      <p class="section-subtitle">The advantages that make us your ideal export partner</p>
+      
+      <div class="benefits-grid">
+        <div class="benefit-card" *ngFor="let benefit of benefits">
+          <div class="benefit-icon">{{benefit.icon}}</div>
+          <h4>{{benefit.title}}</h4>
+          <p>{{benefit.description}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Start Your Export Journey?</h2>
+      <p>Contact us today to discuss how we can help your business reach global markets</p>
+      <a routerLink="/contact" class="btn btn-primary">Get Started</a>
+    </div>
+  </section>
+</div>

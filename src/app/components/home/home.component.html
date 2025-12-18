@@ -1,0 +1,78 @@
+<div class="home">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">Global Export Excellence</h1>
+        <p class="hero-subtitle">Your trusted partner for quality products and seamless international trade solutions.</p>
+        <div class="hero-buttons">
+          <a routerLink="/products" class="btn btn-primary">Explore Products</a>
+          <a routerLink="/contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section class="featured-products">
+    <div class="container">
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-subtitle">Discover our top-quality export products trusted by clients worldwide</p>
+      
+      <div class="products-grid">
+        <div class="product-card" *ngFor="let product of featuredProducts">
+          <div class="product-image">
+            <div class="placeholder-image">{{product.name}}</div>
+          </div>
+          <div class="product-info">
+            <h3>{{product.name}}</h3>
+            <p>{{product.description}}</p>
+            <a routerLink="/products" class="btn btn-primary">View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="why-choose-us">
+    <div class="container">
+      <h2 class="section-title">Why Choose Shiva Export?</h2>
+      <p class="section-subtitle">Excellence in every shipment, trust in every transaction</p>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3>Global Reach</h3>
+          <p>Delivering to over 50 countries with reliable shipping partners worldwide</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✓</div>
+          <h3>Quality Assurance</h3>
+          <p>Rigorous quality control ensuring only the best products reach you</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Fast Processing</h3>
+          <p>Quick order processing and efficient logistics management</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💼</div>
+          <h3>Expert Support</h3>
+          <p>Dedicated team providing personalized assistance throughout your journey</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Ready to Start Exporting?</h2>
+        <p>Join hundreds of satisfied clients who trust ShivaExport for their international trade needs</p>
+        <a routerLink="/contact" class="btn btn-primary">Request a Quote</a>
+      </div>
+    </div>
+  </section>
+</div>
